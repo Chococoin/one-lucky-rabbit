@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Lucky Rabbit — Alimentos Naturales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sage: #4A6741;
+  --sage-deep: #3B5435;
+  --moss: #7D9B76;
+  --moss-light: #A3BF9B;
+  --cream: #F5F0E8;
+  --cream-dark: #E8DFD0;
+  --terracotta: #C17B5E;
+  --terracotta-hover: #A8654A;
+  --brown: #3A2E2A;
+  --brown-light: #5C4D47;
+  --coral: #D4826A;
+  --off-white: #FDFBF7;
+  --gold: #C9A96E;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--moss) var(--cream);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--off-white);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--moss); border-radius: 10px; }
+
+/* ─── Grain overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+::selection { background: var(--moss-light); color: var(--brown); }
+
+/* ─── Scroll reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+.reveal-delay-4 { transition-delay: 0.48s; }
+
+/* ─── Typography ─── */
+h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; }
+h2.section-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 0.3em;
+}
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--brown-light);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.65;
+}
+.about-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--terracotta);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(253, 251, 247, 0.9);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(58, 46, 42, 0.06);
+  padding: 0.8rem 2.5rem;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--brown);
+}
+.nav-logo svg { width: 36px; height: 36px; }
+.nav-logo span {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--brown-light);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--terracotta);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--brown); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--sage);
+  color: var(--cream) !important;
+  padding: 0.55rem 1.3rem;
+  border-radius: 100px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--sage-deep); transform: scale(1.03); }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px; height: 24px;
+  position: relative;
+  z-index: 1001;
+}
+.menu-toggle span {
+  display: block;
+  width: 100%; height: 2px;
+  background: var(--brown);
+  border-radius: 2px;
+  transition: all 0.3s;
+  position: absolute; left: 0;
+}
+.menu-toggle span:nth-child(1) { top: 2px; }
+.menu-toggle span:nth-child(2) { top: 11px; }
+.menu-toggle span:nth-child(3) { top: 20px; }
+.menu-toggle.active span:nth-child(1) { top: 11px; transform: rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { top: 11px; transform: rotate(-45deg); }
+
+/* ═══════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--terracotta), var(--gold));
+  z-index: 10000;
+  width: 0%;
+  transition: none;
+}
+
+/* ═══════════════════════════════════════
+   HERO — Multi-layer parallax
+═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+}
+
+/* Parallax layers */
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Background mountains/hills */
+.hero-hills {
+  position: absolute;
+  bottom: -5%;
+  left: -5%;
+  right: -5%;
+  height: 45%;
+  z-index: 1;
+}
+
+/* Floating elements at different depths */
+.hero-float {
+  position: absolute;
+  will-change: transform;
+  transition: none;
+}
+.hero-float-leaf1 { top: 12%; left: 8%; z-index: 2; }
+.hero-float-leaf2 { top: 25%; right: 12%; z-index: 2; }
+.hero-float-leaf3 { bottom: 30%; left: 15%; z-index: 2; }
+.hero-float-leaf4 { top: 18%; right: 25%; z-index: 1; }
+.hero-float-leaf5 { bottom: 20%; right: 8%; z-index: 2; }
+.hero-float-carrot { top: 35%; left: 5%; z-index: 3; }
+.hero-float-clover { bottom: 25%; right: 18%; z-index: 3; }
+
+.hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8rem 2.5rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+.hero-text { max-width: 560px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(74, 103, 65, 0.08);
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sage);
+  margin-bottom: 1.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--moss);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.hero h1 em { font-style: italic; color: var(--sage); }
+.hero-desc {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--brown-light);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  max-width: 440px;
+}
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--terracotta);
+  color: var(--off-white);
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.btn-primary:hover {
+  background: var(--terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(193, 123, 94, 0.3);
+}
+.btn-primary svg { width: 18px; height: 18px; transition: transform 0.3s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brown);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.5rem;
+  border: 1.5px solid rgba(58, 46, 42, 0.15);
+  border-radius: 100px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.btn-secondary:hover {
+  border-color: var(--sage);
+  background: rgba(74, 103, 65, 0.04);
+}
+
+/* Hero rabbit — parallax depth */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.hero-rabbit-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+}
+.hero-rabbit-circle {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--moss-light), var(--sage));
+  opacity: 0.12;
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.hero-rabbit-svg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-rabbit-svg svg {
+  width: 72%;
+  height: 72%;
+  filter: drop-shadow(0 20px 40px rgba(58, 46, 42, 0.1));
+}
+
+/* ═══════════════════════════════════════
+   GIANT LOGO PARALLAX REVEAL
+═══════════════════════════════════════ */
+.logo-parallax-section {
+  position: relative;
+  height: 300vh;
+  overflow: visible;
+}
+.logo-parallax-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--off-white);
+}
+.logo-parallax-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(4rem, 15vw, 14rem);
+  font-weight: 700;
+  color: var(--sage);
+  white-space: nowrap;
+  will-change: transform;
+  opacity: 0.06;
+  position: absolute;
+  letter-spacing: -0.04em;
+}
+.logo-parallax-text.line1 { top: 15%; }
+.logo-parallax-text.line2 { top: 45%; }
+.logo-parallax-text.line3 { bottom: 10%; }
+
+/* Center content floating above */
+.logo-center-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 600px;
+  padding: 2rem;
+}
+.logo-center-content .mini-rabbit {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 2rem;
+  will-change: transform;
+}
+.logo-center-content h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.logo-center-content p {
+  font-size: 1.05rem;
+  color: var(--brown-light);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* Decorative parallax dots */
+.parallax-dot {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+.marquee-section {
+  background: var(--sage);
+  padding: 1rem 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 20;
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 2.5rem;
+  color: rgba(245, 240, 232, 0.7);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee-item .sep {
+  width: 5px; height: 5px;
+  background: var(--moss-light);
+  border-radius: 50%;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════
+   ABOUT — Split parallax
+═══════════════════════════════════════ */
+.about {
+  padding: clamp(5rem, 10vw, 9rem) 2.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--cream-dark) 100%);
+  will-change: transform;
+}
+.about-image-wrap .about-illustration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-image-wrap .about-illustration svg { width: 65%; opacity: 0.85; }
+.about-image-accent {
+  position: absolute;
+  bottom: -15px; right: -15px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  opacity: 0.08;
+}
+.about-content { max-width: 480px; }
+.about-content h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.12;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.about-content p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--brown-light);
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(58, 46, 42, 0.08);
+}
+.stat-number {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--brown-light);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════
+   HORIZONTAL SCROLL PRODUCTS
+═══════════════════════════════════════ */
+.horizontal-section {
+  position: relative;
+  /* height set by JS based on content width */
+}
+.horizontal-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cream);
+}
+.horizontal-header {
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.horizontal-track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+  will-change: transform;
+}
+.horizontal-track .product-card {
+  flex: 0 0 340px;
+  min-width: 340px;
+  background: var(--off-white);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s;
+  cursor: pointer;
+}
+.horizontal-track .product-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 24px 60px rgba(58, 46, 42, 0.1);
+}
+.product-image {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.product-image .product-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s;
+}
+.product-card:hover .product-bg { transform: scale(1.06); }
+.product-image svg {
+  position: relative;
+  z-index: 1;
+  width: 50%; height: 50%;
+  opacity: 0.8;
+}
+.product-tag {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+  z-index: 2;
+}
+.product-info { padding: 1.5rem; }
+.product-category {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--moss);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.product-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.product-desc {
+  font-size: 0.85rem;
+  color: var(--brown-light);
+  font-weight: 300;
+  line-height: 1.55;
+  margin-bottom: 1.1rem;
+}
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.product-price {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--brown);
+}
+.product-add {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, transform 0.2s;
+}
+.product-add:hover { background: var(--sage-deep); transform: scale(1.1); }
+.product-add svg { width: 18px; height: 18px; stroke: var(--cream); }
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--brown-light);
+  opacity: 0.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.scroll-hint-line {
+  width: 40px;
+  height: 1px;
+  background: var(--brown-light);
+  animation: scroll-hint-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-hint-anim {
+  0%, 100% { transform: scaleX(1); opacity: 0.5; }
+  50% { transform: scaleX(1.5); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════
+   BENEFITS — Staggered parallax cards
+═══════════════════════════════════════ */
+.benefits {
+  padding: clamp(5rem, 10vw, 9rem) 2.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.benefits-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.benefits-header .section-subtitle { margin: 0.5rem auto 0; }
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.benefit-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  transition: background 0.3s, transform 0.3s;
+  will-change: transform;
+}
+.benefit-card:hover {
+  background: var(--cream);
+  transform: translateY(-4px) !important;
+}
+.benefit-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.benefit-icon svg { width: 30px; height: 30px; }
+.benefit-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+  font-weight: 500;
+}
+.benefit-card p {
+  font-size: 0.88rem;
+  color: var(--brown-light);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   SPLIT IMAGE PARALLAX SECTION
+═══════════════════════════════════════ */
+.split-parallax {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-parallax-bg {
+  position: absolute;
+  inset: -20%;
+  background: var(--sage-deep);
+  will-change: transform;
+}
+.split-parallax-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--cream);
+  max-width: 700px;
+  padding: 2rem;
+}
+.split-parallax-content h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.split-parallax-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.75);
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+/* Floating elements in split */
+.split-float-el {
+  position: absolute;
+  will-change: transform;
+  opacity: 0.15;
+}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testimonials {
+  padding: clamp(5rem, 10vw, 9rem) 2.5rem;
+  background: var(--sage-deep);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -10%;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sage), transparent);
+  opacity: 0.3;
+}
+.testimonials-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.testimonials-header { margin-bottom: 3.5rem; }
+.testimonials-header .section-subtitle { color: rgba(245, 240, 232, 0.6); }
+.testimonials-header .about-label { color: var(--gold); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s, transform 0.3s;
+  will-change: transform;
+}
+.testimonial-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px) !important;
+}
+.testimonial-stars { display: flex; gap: 0.25rem; margin-bottom: 1.2rem; }
+.testimonial-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+.testimonial-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.85);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+.testimonial-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.testimonial-name { font-weight: 500; font-size: 0.9rem; }
+.testimonial-role {
+  font-size: 0.78rem;
+  color: rgba(245, 240, 232, 0.5);
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════ */
+.newsletter {
+  padding: clamp(5rem, 10vw, 8rem) 2.5rem;
+  position: relative;
+}
+.newsletter-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+.newsletter-rabbit {
+  width: 80px; height: 80px;
+  margin: 0 auto 2rem;
+  opacity: 0.6;
+}
+.newsletter h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.02em;
+}
+.newsletter p {
+  font-size: 1rem;
+  color: var(--brown-light);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.newsletter-form {
+  display: flex;
+  gap: 0.8rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.newsletter-form input {
+  flex: 1;
+  padding: 0.95rem 1.4rem;
+  border: 1.5px solid rgba(58, 46, 42, 0.12);
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  background: var(--off-white);
+  color: var(--brown);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.newsletter-form input:focus { border-color: var(--sage); }
+.newsletter-form input::placeholder { color: rgba(58, 46, 42, 0.35); }
+.newsletter-form button {
+  padding: 0.95rem 2rem;
+  background: var(--sage);
+  color: var(--cream);
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+.newsletter-form button:hover {
+  background: var(--sage-deep);
+  transform: translateY(-1px);
+}
+.newsletter-note {
+  font-size: 0.78rem;
+  color: var(--brown-light);
+  margin-top: 1rem;
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 4rem 2.5rem 2rem;
+}
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand p {
+  font-size: 0.88rem;
+  color: rgba(245, 240, 232, 0.5);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-top: 1rem;
+  max-width: 280px;
+}
+.footer-brand .nav-logo { margin-bottom: 0.5rem; }
+.footer-brand .nav-logo span { color: var(--cream); }
+.footer-brand .nav-logo svg path { fill: var(--cream); }
+.footer-col h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  color: rgba(245, 240, 232, 0.7);
+}
+.footer-col a {
+  display: block;
+  text-decoration: none;
+  color: rgba(245, 240, 232, 0.45);
+  font-size: 0.88rem;
+  font-weight: 300;
+  padding: 0.3rem 0;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: rgba(245, 240, 232, 0.35);
+  font-weight: 300;
+}
+.footer-socials { display: flex; gap: 1rem; }
+.footer-socials a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+.footer-socials a:hover {
+  border-color: var(--terracotta);
+  background: rgba(193, 123, 94, 0.1);
+}
+.footer-socials svg { width: 16px; height: 16px; fill: rgba(245, 240, 232, 0.5); }
+
+/* ─── Cart toast ─── */
+.cart-toast {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  background: var(--sage-deep);
+  color: var(--cream);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 12px 40px rgba(58, 46, 42, 0.2);
+  transform: translateY(120px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+  z-index: 9000;
+}
+.cart-toast.show { transform: translateY(0); opacity: 1; }
+.cart-toast svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid .testimonial-card:last-child { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .horizontal-track .product-card { flex: 0 0 300px; min-width: 300px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: var(--off-white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+  .nav-links.open { opacity: 1; pointer-events: all; }
+  .nav-links a { font-size: 1.2rem; }
+  .menu-toggle { display: block; }
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.5rem 4rem;
+    gap: 3rem;
+    text-align: center;
+  }
+  .hero-text { max-width: 100%; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-rabbit-container { max-width: 280px; margin: 0 auto; }
+  .hero-float { display: none; }
+  .logo-parallax-text { font-size: clamp(3rem, 12vw, 8rem); }
+  .about { padding: clamp(4rem, 8vw, 6rem) 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image-wrap { max-height: 380px; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .horizontal-track .product-card { flex: 0 0 280px; min-width: 280px; }
+  .benefits { padding: clamp(4rem, 8vw, 6rem) 1.5rem; }
+  .benefits-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+  .split-parallax { height: 60vh; }
+  .testimonials { padding: clamp(4rem, 8vw, 6rem) 1.5rem; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .testimonials-grid .testimonial-card:last-child { grid-column: span 1; }
+  .newsletter { padding: clamp(4rem, 8vw, 6rem) 1.5rem; }
+  .newsletter-form { flex-direction: column; }
+  footer { padding: 3rem 1.5rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18.5 4C17 4 15 7 15 12c0 4.5 1.5 8 3.5 10.5.5.6.3 1.5-.5 1.7-3 .8-7 3.5-7 9.8 0 6 4.5 10 13 10s13-4 13-10c0-6.3-4-9-7-9.8-.8-.2-1-.9-.5-1.7C31.5 24 33 20.5 33 16c0-5-2-8-3.5-8s-2.5 3-2.5 7c0 2.5.5 4.5 1 5.5.3.5-.1 1.1-.7 1.1h-6.6c-.6 0-1-.6-.7-1.1.5-1 1-3 1-5.5 0-4-1-7-2.5-7z" fill="var(--sage)"/>
+      <circle cx="20.5" cy="33" r="1.8" fill="var(--off-white)"/>
+      <circle cx="27.5" cy="33" r="1.8" fill="var(--off-white)"/>
+      <ellipse cx="24" cy="36.5" rx="2" ry="1.3" fill="var(--coral)" opacity="0.7"/>
+      <path d="M22.5 37.5c.8.8 2.2.8 3 0" stroke="var(--off-white)" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span>One Lucky Rabbit</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto" class="nav-cta">Tienda</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════ HERO — Multi-layer parallax ═══════ -->
+<section class="hero" id="hero">
+  <!-- Floating parallax elements at different depths -->
+  <div class="hero-float hero-float-leaf1" data-parallax-speed="0.08" data-parallax-rotate="15">
+    <svg width="60" height="90" viewBox="0 0 60 90" fill="none" opacity="0.12">
+      <ellipse cx="30" cy="30" rx="22" ry="30" fill="var(--sage)" transform="rotate(-15 30 30)"/>
+      <line x1="30" y1="55" x2="30" y2="90" stroke="var(--sage)" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-leaf2" data-parallax-speed="0.12" data-parallax-rotate="-20">
+    <svg width="50" height="70" viewBox="0 0 50 70" fill="none" opacity="0.09">
+      <ellipse cx="25" cy="25" rx="18" ry="25" fill="var(--moss)" transform="rotate(10 25 25)"/>
+      <line x1="25" y1="48" x2="25" y2="70" stroke="var(--moss)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-leaf3" data-parallax-speed="0.05" data-parallax-rotate="25">
+    <svg width="40" height="55" viewBox="0 0 40 55" fill="none" opacity="0.08">
+      <ellipse cx="20" cy="18" rx="14" ry="18" fill="var(--sage)" transform="rotate(20 20 18)"/>
+      <line x1="20" y1="34" x2="20" y2="55" stroke="var(--sage)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-leaf4" data-parallax-speed="0.15" data-parallax-rotate="-10">
+    <svg width="45" height="65" viewBox="0 0 45 65" fill="none" opacity="0.06">
+      <circle cx="22" cy="22" r="16" fill="var(--terracotta)"/>
+      <circle cx="22" cy="22" r="8" fill="var(--gold)" opacity="0.4"/>
+      <line x1="22" y1="38" x2="22" y2="65" stroke="var(--sage)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-leaf5" data-parallax-speed="0.1" data-parallax-rotate="30">
+    <svg width="35" height="50" viewBox="0 0 35 50" fill="none" opacity="0.1">
+      <ellipse cx="17" cy="15" rx="12" ry="15" fill="var(--moss-light)" transform="rotate(-25 17 15)"/>
+      <line x1="17" y1="28" x2="17" y2="50" stroke="var(--moss)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-carrot" data-parallax-speed="0.07" data-parallax-rotate="-5">
+    <svg width="30" height="70" viewBox="0 0 30 70" fill="none" opacity="0.1">
+      <polygon points="15,70 5,20 25,20" fill="var(--terracotta)"/>
+      <path d="M10,22c2-12 8-12 10,0" stroke="var(--sage)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M8,18c3-8 5-8 7,0" stroke="var(--sage)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="hero-float hero-float-clover" data-parallax-speed="0.09" data-parallax-rotate="45">
+    <svg width="40" height="55" viewBox="0 0 40 55" fill="none" opacity="0.12">
+      <circle cx="20" cy="12" r="8" fill="var(--moss)"/>
+      <circle cx="12" cy="20" r="8" fill="var(--moss)"/>
+      <circle cx="28" cy="20" r="8" fill="var(--moss)"/>
+      <circle cx="20" cy="20" r="8" fill="var(--moss-light)"/>
+      <line x1="20" y1="28" x2="20" y2="55" stroke="var(--sage)" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Hills background parallax layer -->
+  <div class="hero-hills" data-parallax-speed="0.03">
+    <svg width="100%" height="100%" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
+      <path d="M0 400V250C200 180 400 220 600 200S1000 150 1200 180S1440 220 1440 250V400Z" fill="var(--sage)" opacity="0.04"/>
+      <path d="M0 400V300C150 250 350 280 550 260S950 220 1150 250S1440 280 1440 300V400Z" fill="var(--sage)" opacity="0.06"/>
+      <path d="M0 400V340C100 310 300 340 500 320S900 290 1100 320S1440 340 1440 340V400Z" fill="var(--moss)" opacity="0.04"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text" data-parallax-speed="0.02">
+      <div class="hero-badge reveal">
+        <span class="dot"></span> 100% Natural &amp; Orgánico
+      </div>
+      <h1 class="reveal reveal-delay-1">Naturalmente <em>afortunado,</em> naturalmente bueno</h1>
+      <p class="hero-desc reveal reveal-delay-2">Alimentos saludables hechos con ingredientes puros de la tierra. Cada bocado es una celebración de lo natural, lo fresco y lo auténtico.</p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#productos" class="btn-primary">
+          Explorar Productos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#about" class="btn-secondary">Nuestra Historia</a>
+      </div>
+    </div>
+    <div class="hero-visual" data-parallax-speed="-0.04">
+      <div class="hero-rabbit-container">
+        <div class="hero-rabbit-circle"></div>
+        <div class="hero-rabbit-svg">
+          <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="72" cy="52" rx="18" ry="48" fill="var(--sage)" transform="rotate(-8 72 52)"/>
+            <ellipse cx="72" cy="52" rx="10" ry="38" fill="var(--moss-light)" opacity="0.4" transform="rotate(-8 72 52)"/>
+            <ellipse cx="128" cy="52" rx="18" ry="48" fill="var(--sage)" transform="rotate(8 128 52)"/>
+            <ellipse cx="128" cy="52" rx="10" ry="38" fill="var(--moss-light)" opacity="0.4" transform="rotate(8 128 52)"/>
+            <ellipse cx="100" cy="115" rx="52" ry="48" fill="var(--sage)"/>
+            <ellipse cx="100" cy="185" rx="55" ry="50" fill="var(--sage)"/>
+            <ellipse cx="100" cy="188" rx="36" ry="35" fill="var(--cream)" opacity="0.25"/>
+            <circle cx="72" cy="122" r="10" fill="var(--coral)" opacity="0.3"/>
+            <circle cx="128" cy="122" r="10" fill="var(--coral)" opacity="0.3"/>
+            <circle cx="82" cy="108" r="6" fill="var(--brown)"/>
+            <circle cx="118" cy="108" r="6" fill="var(--brown)"/>
+            <circle cx="84" cy="106" r="2.5" fill="white"/>
+            <circle cx="120" cy="106" r="2.5" fill="white"/>
+            <ellipse cx="100" cy="122" rx="5" ry="3.5" fill="var(--coral)"/>
+            <path d="M94 127c3 4 9 4 12 0" stroke="var(--brown)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <line x1="60" y1="118" x2="80" y2="120" stroke="var(--brown)" stroke-width="1" opacity="0.3"/>
+            <line x1="58" y1="126" x2="79" y2="125" stroke="var(--brown)" stroke-width="1" opacity="0.3"/>
+            <line x1="120" y1="120" x2="140" y2="118" stroke="var(--brown)" stroke-width="1" opacity="0.3"/>
+            <line x1="121" y1="125" x2="142" y2="126" stroke="var(--brown)" stroke-width="1" opacity="0.3"/>
+            <ellipse cx="55" cy="175" rx="14" ry="22" fill="var(--sage)" transform="rotate(15 55 175)"/>
+            <ellipse cx="145" cy="175" rx="14" ry="22" fill="var(--sage)" transform="rotate(-15 145 175)"/>
+            <ellipse cx="78" cy="228" rx="20" ry="10" fill="var(--sage)"/>
+            <ellipse cx="122" cy="228" rx="20" ry="10" fill="var(--sage)"/>
+            <g transform="translate(148, 155) rotate(-15)">
+              <circle cx="0" cy="-6" r="5" fill="var(--moss-light)"/>
+              <circle cx="5" cy="0" r="5" fill="var(--moss-light)"/>
+              <circle cx="0" cy="6" r="5" fill="var(--moss-light)"/>
+              <circle cx="-5" cy="0" r="5" fill="var(--moss-light)"/>
+              <line x1="0" y1="8" x2="0" y2="22" stroke="var(--sage)" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GIANT LOGO HORIZONTAL PARALLAX ═══════ -->
+<section class="logo-parallax-section" id="logoParallax">
+  <div class="logo-parallax-sticky">
+    <!-- Moving text lines at different speeds -->
+    <div class="logo-parallax-text line1" id="logoLine1">ONE LUCKY RABBIT &mdash; ONE LUCKY RABBIT &mdash; ONE LUCKY RABBIT &mdash;</div>
+    <div class="logo-parallax-text line2" id="logoLine2">NATURALMENTE BUENO &bull; NATURALMENTE BUENO &bull; NATURALMENTE BUENO &bull;</div>
+    <div class="logo-parallax-text line3" id="logoLine3">100% ORGÁNICO &mdash; 100% ORGÁNICO &mdash; 100% ORGÁNICO &mdash;</div>
+
+    <!-- Decorative parallax dots -->
+    <div class="parallax-dot" id="dot1" style="width:12px;height:12px;background:var(--terracotta);opacity:0.12;top:20%;left:15%"></div>
+    <div class="parallax-dot" id="dot2" style="width:20px;height:20px;background:var(--moss);opacity:0.08;top:65%;right:20%"></div>
+    <div class="parallax-dot" id="dot3" style="width:8px;height:8px;background:var(--gold);opacity:0.15;top:40%;left:60%"></div>
+    <div class="parallax-dot" id="dot4" style="width:16px;height:16px;background:var(--sage);opacity:0.1;bottom:25%;left:30%"></div>
+    <div class="parallax-dot" id="dot5" style="width:10px;height:10px;background:var(--coral);opacity:0.12;top:30%;right:35%"></div>
+
+    <!-- Center content -->
+    <div class="logo-center-content">
+      <div class="mini-rabbit" id="miniRabbit">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <ellipse cx="33" cy="22" rx="8" ry="20" fill="var(--sage)" opacity="0.7" transform="rotate(-5 33 22)"/>
+          <ellipse cx="33" cy="22" rx="4" ry="14" fill="var(--moss-light)" opacity="0.3" transform="rotate(-5 33 22)"/>
+          <ellipse cx="47" cy="22" rx="8" ry="20" fill="var(--sage)" opacity="0.7" transform="rotate(5 47 22)"/>
+          <ellipse cx="47" cy="22" rx="4" ry="14" fill="var(--moss-light)" opacity="0.3" transform="rotate(5 47 22)"/>
+          <ellipse cx="40" cy="48" rx="22" ry="20" fill="var(--sage)" opacity="0.7"/>
+          <ellipse cx="40" cy="50" rx="14" ry="13" fill="var(--cream)" opacity="0.2"/>
+          <circle cx="34" cy="44" r="2.5" fill="var(--brown)"/>
+          <circle cx="46" cy="44" r="2.5" fill="var(--brown)"/>
+          <circle cx="35" cy="43" r="1" fill="white"/>
+          <circle cx="47" cy="43" r="1" fill="white"/>
+          <ellipse cx="40" cy="50" rx="2" ry="1.5" fill="var(--coral)" opacity="0.6"/>
+          <path d="M37 52c1.5 2 4.5 2 6 0" stroke="var(--brown)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2>Un conejito con suerte<br>y una <em style="font-style:italic;color:var(--sage)">misión</em></h2>
+      <p>La comida de verdad no necesita ingredientes artificiales. Como un conejo en su huerto, creemos en lo que la tierra nos da.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MARQUEE ═══════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="sep"></span>Sin conservantes</div>
+    <div class="marquee-item"><span class="sep"></span>100% Orgánico</div>
+    <div class="marquee-item"><span class="sep"></span>Empaque sustentable</div>
+    <div class="marquee-item"><span class="sep"></span>Hecho con amor</div>
+    <div class="marquee-item"><span class="sep"></span>Del campo a tu mesa</div>
+    <div class="marquee-item"><span class="sep"></span>Sin azúcar añadida</div>
+    <div class="marquee-item"><span class="sep"></span>Vegano &amp; Plant-Based</div>
+    <div class="marquee-item"><span class="sep"></span>Libre de gluten</div>
+    <div class="marquee-item"><span class="sep"></span>Sin conservantes</div>
+    <div class="marquee-item"><span class="sep"></span>100% Orgánico</div>
+    <div class="marquee-item"><span class="sep"></span>Empaque sustentable</div>
+    <div class="marquee-item"><span class="sep"></span>Hecho con amor</div>
+    <div class="marquee-item"><span class="sep"></span>Del campo a tu mesa</div>
+    <div class="marquee-item"><span class="sep"></span>Sin azúcar añadida</div>
+    <div class="marquee-item"><span class="sep"></span>Vegano &amp; Plant-Based</div>
+    <div class="marquee-item"><span class="sep"></span>Libre de gluten</div>
+  </div>
+</div>
+
+<!-- ═══════ ABOUT — Split parallax ═══════ -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal" data-parallax-y="0.06">
+      <div class="about-illustration">
+        <svg viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="340" rx="130" ry="30" fill="var(--sage)" opacity="0.15"/>
+          <g transform="translate(60, 260)">
+            <polygon points="0,0 6,-45 12,0" fill="var(--terracotta)" opacity="0.7"/>
+            <path d="M2,-42c2-8 8-8 10 0" stroke="var(--sage)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M0,-48c3-6 5-6 7 0" stroke="var(--sage)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(80, 270)">
+            <polygon points="0,0 5,-35 10,0" fill="var(--terracotta)" opacity="0.6"/>
+            <path d="M1,-33c2-6 6-6 8 0" stroke="var(--sage)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="160" cy="290" rx="42" ry="38" fill="var(--sage)" opacity="0.8"/>
+          <ellipse cx="160" cy="295" rx="28" ry="25" fill="var(--cream)" opacity="0.2"/>
+          <ellipse cx="160" cy="255" rx="34" ry="32" fill="var(--sage)" opacity="0.8"/>
+          <ellipse cx="143" cy="210" rx="12" ry="36" fill="var(--sage)" opacity="0.8" transform="rotate(-5 143 210)"/>
+          <ellipse cx="143" cy="210" rx="6" ry="28" fill="var(--moss-light)" opacity="0.3" transform="rotate(-5 143 210)"/>
+          <ellipse cx="177" cy="212" rx="12" ry="34" fill="var(--sage)" opacity="0.8" transform="rotate(8 177 212)"/>
+          <ellipse cx="177" cy="212" rx="6" ry="26" fill="var(--moss-light)" opacity="0.3" transform="rotate(8 177 212)"/>
+          <circle cx="150" cy="250" r="4" fill="var(--brown)"/>
+          <circle cx="170" cy="250" r="4" fill="var(--brown)"/>
+          <circle cx="151.5" cy="248.5" r="1.5" fill="white"/>
+          <circle cx="171.5" cy="248.5" r="1.5" fill="white"/>
+          <ellipse cx="160" cy="260" rx="3.5" ry="2.5" fill="var(--coral)"/>
+          <g transform="translate(220, 250)">
+            <line x1="0" y1="0" x2="0" y2="60" stroke="var(--sage)" stroke-width="2"/>
+            <circle cx="0" cy="-4" r="8" fill="var(--terracotta)" opacity="0.5"/>
+            <circle cx="0" cy="-4" r="4" fill="var(--gold)" opacity="0.6"/>
+          </g>
+          <g transform="translate(240, 270)">
+            <line x1="0" y1="0" x2="0" y2="40" stroke="var(--sage)" stroke-width="1.5"/>
+            <circle cx="0" cy="-3" r="6" fill="var(--coral)" opacity="0.4"/>
+            <circle cx="0" cy="-3" r="3" fill="var(--gold)" opacity="0.5"/>
+          </g>
+          <g transform="translate(100, 300)">
+            <ellipse cx="0" cy="0" rx="15" ry="6" fill="var(--moss)" opacity="0.35" transform="rotate(-30)"/>
+          </g>
+          <g transform="translate(210, 310)">
+            <ellipse cx="0" cy="0" rx="12" ry="5" fill="var(--moss)" opacity="0.3" transform="rotate(20)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="about-image-accent"></div>
+    </div>
+    <div class="about-content" data-parallax-y="-0.04">
+      <p class="about-label reveal">Nuestra Historia</p>
+      <h2 class="reveal reveal-delay-1">Un conejito con suerte y una misión</h2>
+      <p class="reveal reveal-delay-2">One Lucky Rabbit nació de una creencia simple: la comida de verdad no necesita ingredientes artificiales. Como un conejo en su huerto, creemos en lo que la tierra nos da — puro, fresco y lleno de vida.</p>
+      <p class="reveal reveal-delay-3">Seleccionamos cuidadosamente cada ingrediente de productores locales comprometidos con la agricultura orgánica y sustentable.</p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div>
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Productores locales</div>
+        </div>
+        <div>
+          <div class="stat-number">0</div>
+          <div class="stat-label">Conservantes artificiales</div>
+        </div>
+        <div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Empaque reciclable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HORIZONTAL SCROLL PRODUCTS ═══════ -->
+<section class="horizontal-section" id="productos">
+  <div class="horizontal-sticky">
+    <div class="horizontal-header">
+      <div>
+        <p class="about-label">Del Huerto a Tu Mesa</p>
+        <h2 class="section-title">Nuestros favoritos</h2>
+      </div>
+      <a href="#" class="btn-secondary">
+        Ver catálogo completo
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="horizontal-track" id="horizontalTrack">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #E8DFD0, #D4C5AE)"></div>
+          <span class="product-tag">Bestseller</span>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--sage)" opacity="0.15"/><ellipse cx="40" cy="38" rx="16" ry="18" fill="var(--cream-dark)" stroke="var(--brown-light)" stroke-width="1"/><path d="M30 32c4-8 16-8 20 0" stroke="var(--brown-light)" stroke-width="1" fill="none"/><circle cx="40" cy="28" r="3" fill="var(--sage)" opacity="0.4"/><path d="M34 50c3 4 9 4 12 0" stroke="var(--brown-light)" stroke-width="0.8" fill="none"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Granola</p>
+          <h3 class="product-name">Granola Lucky Crunch</h3>
+          <p class="product-desc">Avena, miel orgánica, nueces y arándanos silvestres.</p>
+          <div class="product-bottom">
+            <span class="product-price">$189</span>
+            <button class="product-add" data-product="Granola Lucky Crunch">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #D4E4CF, #B8D4B0)"></div>
+          <span class="product-tag">Nuevo</span>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--terracotta)" opacity="0.1"/><rect x="28" y="25" width="24" height="32" rx="4" fill="var(--cream-dark)" stroke="var(--brown-light)" stroke-width="1"/><path d="M32 25V22c0-2 3-4 8-4s8 2 8 4v3" stroke="var(--brown-light)" stroke-width="1" fill="none"/><rect x="33" y="36" width="14" height="2" rx="1" fill="var(--sage)" opacity="0.4"/><rect x="33" y="42" width="10" height="2" rx="1" fill="var(--sage)" opacity="0.3"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Mantequillas</p>
+          <h3 class="product-name">Mantequilla de Almendra</h3>
+          <p class="product-desc">Almendras tostadas molidas lentamente, sin aditivos.</p>
+          <div class="product-bottom">
+            <span class="product-price">$249</span>
+            <button class="product-add" data-product="Mantequilla de Almendra">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #F0DDD4, #E4C8BA)"></div>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--moss)" opacity="0.1"/><circle cx="32" cy="36" r="8" fill="var(--terracotta)" opacity="0.4"/><circle cx="48" cy="36" r="6" fill="var(--coral)" opacity="0.4"/><circle cx="38" cy="48" r="7" fill="var(--terracotta)" opacity="0.3"/><circle cx="50" cy="46" r="5" fill="var(--coral)" opacity="0.35"/><circle cx="40" cy="36" r="4" fill="var(--gold)" opacity="0.3"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Frutas Secas</p>
+          <h3 class="product-name">Mix Bosque Encantado</h3>
+          <p class="product-desc">Arándanos, moras, frambuesas y cerezas deshidratadas.</p>
+          <div class="product-bottom">
+            <span class="product-price">$159</span>
+            <button class="product-add" data-product="Mix Bosque Encantado">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #D0DED4, #BACFB8)"></div>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--sage)" opacity="0.1"/><path d="M30 50c0-14 10-26 10-26s10 12 10 26c0 6-4 8-10 8s-10-2-10-8z" fill="var(--sage)" opacity="0.35" stroke="var(--brown-light)" stroke-width="0.8"/><line x1="40" y1="28" x2="40" y2="52" stroke="var(--cream)" stroke-width="0.8" opacity="0.5"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Superfoods</p>
+          <h3 class="product-name">Matcha Ceremonial</h3>
+          <p class="product-desc">Matcha grado ceremonial de Uji, Japón. Energía pura.</p>
+          <div class="product-bottom">
+            <span class="product-price">$349</span>
+            <button class="product-add" data-product="Matcha Ceremonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #F5E6D0, #E8D5B8)"></div>
+          <span class="product-tag">Popular</span>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--gold)" opacity="0.1"/><ellipse cx="40" cy="42" rx="14" ry="16" fill="var(--cream-dark)" stroke="var(--brown-light)" stroke-width="0.8"/><path d="M28 38c4 2 8 3 12 3s8-1 12-3" stroke="var(--brown-light)" stroke-width="0.8" fill="none"/><rect x="34" y="28" width="12" height="6" rx="2" fill="var(--gold)" opacity="0.3" stroke="var(--brown-light)" stroke-width="0.6"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Miel</p>
+          <h3 class="product-name">Miel de Abeja Silvestre</h3>
+          <p class="product-desc">Miel cruda multifloral de apiarios sustentables.</p>
+          <div class="product-bottom">
+            <span class="product-price">$219</span>
+            <button class="product-add" data-product="Miel de Abeja Silvestre">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-image">
+          <div class="product-bg" style="background: linear-gradient(135deg, #E0D8E8, #D0C4DA)"></div>
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="var(--coral)" opacity="0.08"/><path d="M25 50 L40 26 L55 50 Z" fill="none" stroke="var(--brown-light)" stroke-width="0.8"/><circle cx="35" cy="42" r="4" fill="var(--coral)" opacity="0.3"/><circle cx="45" cy="42" r="4" fill="var(--moss)" opacity="0.3"/><circle cx="40" cy="34" r="3" fill="var(--gold)" opacity="0.3"/><line x1="40" y1="50" x2="40" y2="56" stroke="var(--brown-light)" stroke-width="0.8"/></svg>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Smoothies</p>
+          <h3 class="product-name">Mix Smoothie Arcoíris</h3>
+          <p class="product-desc">Açaí, pitaya, espirulina y frutas liofilizadas.</p>
+          <div class="product-bottom">
+            <span class="product-price">$279</span>
+            <button class="product-add" data-product="Mix Smoothie Arcoíris">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-hint-line"></div>
+      <span>Sigue bajando</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BENEFITS ═══════ -->
+<section class="benefits" id="beneficios">
+  <div class="benefits-header">
+    <p class="about-label reveal">¿Por Qué Elegirnos?</p>
+    <h2 class="section-title reveal reveal-delay-1">La diferencia Lucky Rabbit</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Cada decisión que tomamos pone la salud y el planeta primero.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal" data-parallax-stagger="0">
+      <div class="benefit-icon" style="background: rgba(74, 103, 65, 0.08)">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 5c-3 0-8 6-8 14 0 6 3 10 8 10s8-4 8-10c0-8-5-14-8-14z" fill="var(--sage)" opacity="0.6"/>
+          <path d="M20 29v8" stroke="var(--sage)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 34c2 2 6 2 8 0" stroke="var(--sage)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>100% Orgánico</h3>
+      <p>Todos nuestros ingredientes son orgánicos certificados, cultivados sin pesticidas ni químicos dañinos.</p>
+    </div>
+    <div class="benefit-card reveal" data-parallax-stagger="1">
+      <div class="benefit-icon" style="background: rgba(193, 123, 94, 0.08)">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="18" r="10" stroke="var(--terracotta)" stroke-width="2" fill="none"/>
+          <path d="M20 8v2M20 26v2M10 18h2M28 18h2" stroke="var(--terracotta)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 30l-2 5h16l-2-5" stroke="var(--terracotta)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Sin Conservantes</h3>
+      <p>Cero aditivos artificiales. Solo ingredientes que puedes pronunciar y reconocer.</p>
+    </div>
+    <div class="benefit-card reveal" data-parallax-stagger="2">
+      <div class="benefit-icon" style="background: rgba(125, 155, 118, 0.12)">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M10 30c0-10 5-16 10-20 5 4 10 10 10 20" stroke="var(--moss)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M20 14v18" stroke="var(--moss)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M15 22c3 0 5 2 5 5M25 20c-3 0-5 2-5 5" stroke="var(--moss)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Sustentable</h3>
+      <p>Empaque 100% reciclable y compostable. Trabajamos con la naturaleza.</p>
+    </div>
+    <div class="benefit-card reveal" data-parallax-stagger="3">
+      <div class="benefit-icon" style="background: rgba(201, 169, 110, 0.1)">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 8l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="var(--gold)" opacity="0.4" stroke="var(--gold)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <h3>Comercio Justo</h3>
+      <p>Pagamos precios justos y apoyamos a comunidades agrícolas locales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SPLIT PARALLAX QUOTE ═══════ -->
+<section class="split-parallax" id="splitParallax">
+  <div class="split-parallax-bg" id="splitBg"></div>
+  <!-- Floating elements at different parallax depths -->
+  <div class="split-float-el" id="splitEl1" style="top:10%;left:8%">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="var(--moss-light)" stroke-width="1"/></svg>
+  </div>
+  <div class="split-float-el" id="splitEl2" style="bottom:15%;right:10%">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="5" y="5" width="30" height="30" rx="6" stroke="var(--gold)" stroke-width="1" transform="rotate(15 20 20)"/></svg>
+  </div>
+  <div class="split-float-el" id="splitEl3" style="top:30%;right:20%">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><polygon points="15,2 28,28 2,28" stroke="var(--coral)" stroke-width="1" fill="none"/></svg>
+  </div>
+  <div class="split-parallax-content">
+    <p class="about-label" style="color:var(--gold)" data-parallax-y="0.03">Nuestra Promesa</p>
+    <h2 data-parallax-y="0.015">"Lo que la tierra nos da, nosotros lo honramos"</h2>
+    <p data-parallax-y="-0.01">Cada producto que creamos es una promesa de calidad, sabor auténtico y respeto profundo por nuestro planeta y las manos que lo cultivan.</p>
+    <a href="#productos" class="btn-primary" style="margin:0 auto;display:inline-flex">
+      Descubrir Más
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="testimonials" id="opiniones">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <p class="about-label reveal">Lo Que Dicen Nuestros Clientes</p>
+      <h2 class="section-title reveal reveal-delay-1" style="color: var(--cream)">Historias de la<br>familia Lucky</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" data-parallax-stagger="0">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+        </div>
+        <p class="testimonial-text">"La granola Lucky Crunch se convirtió en el desayuno favorito de toda la familia. Mis hijos la piden todos los días."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(193,123,94,0.2);color:var(--terracotta)">MR</div>
+          <div>
+            <div class="testimonial-name">María Rodríguez</div>
+            <div class="testimonial-role">Mamá de 3 · Cliente desde 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-parallax-stagger="1">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+        </div>
+        <p class="testimonial-text">"Como nutriólogo, finalmente encontré una marca que puedo recomendar con total confianza. Ingredientes reales y deliciosos."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(125,155,118,0.2);color:var(--sage)">CL</div>
+          <div>
+            <div class="testimonial-name">Carlos López</div>
+            <div class="testimonial-role">Nutriólogo · Cliente desde 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-parallax-stagger="2">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg>
+        </div>
+        <p class="testimonial-text">"La mantequilla de almendra es increíble — cremosa, natural y sin esa textura aceitosa. Además, amo el empaque sustentable."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(201,169,110,0.2);color:var(--gold)">AG</div>
+          <div>
+            <div class="testimonial-name">Ana García</div>
+            <div class="testimonial-role">Food blogger · Cliente desde 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ NEWSLETTER ═══════ -->
+<section class="newsletter" id="contacto">
+  <div class="newsletter-inner">
+    <div class="newsletter-rabbit reveal">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <ellipse cx="33" cy="22" rx="8" ry="20" fill="var(--sage)" opacity="0.5" transform="rotate(-5 33 22)"/>
+        <ellipse cx="47" cy="22" rx="8" ry="20" fill="var(--sage)" opacity="0.5" transform="rotate(5 47 22)"/>
+        <ellipse cx="40" cy="48" rx="22" ry="20" fill="var(--sage)" opacity="0.5"/>
+        <circle cx="34" cy="44" r="2.5" fill="var(--brown)"/>
+        <circle cx="46" cy="44" r="2.5" fill="var(--brown)"/>
+        <ellipse cx="40" cy="50" rx="2" ry="1.5" fill="var(--coral)" opacity="0.6"/>
+      </svg>
+    </div>
+    <h2 class="reveal">Únete al <em style="font-style:italic;color:var(--sage)">Lucky Club</em></h2>
+    <p class="reveal reveal-delay-1">Recibe recetas exclusivas, ofertas especiales y noticias frescas. Sin spam — prometido por el conejito.</p>
+    <form class="newsletter-form reveal reveal-delay-2" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="tu@email.com" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+    <p class="newsletter-note reveal reveal-delay-3">Puedes darte de baja cuando quieras. Respetamos tu privacidad.</p>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M18.5 4C17 4 15 7 15 12c0 4.5 1.5 8 3.5 10.5.5.6.3 1.5-.5 1.7-3 .8-7 3.5-7 9.8 0 6 4.5 10 13 10s13-4 13-10c0-6.3-4-9-7-9.8-.8-.2-1-.9-.5-1.7C31.5 24 33 20.5 33 16c0-5-2-8-3.5-8s-2.5 3-2.5 7c0 2.5.5 4.5 1 5.5.3.5-.1 1.1-.7 1.1h-6.6c-.6 0-1-.6-.7-1.1.5-1 1-3 1-5.5 0-4-1-7-2.5-7z" fill="var(--cream)"/><circle cx="20.5" cy="33" r="1.8" fill="var(--brown)"/><circle cx="27.5" cy="33" r="1.8" fill="var(--brown)"/><ellipse cx="24" cy="36.5" rx="2" ry="1.3" fill="var(--coral)" opacity="0.7"/></svg>
+          <span>One Lucky Rabbit</span>
+        </a>
+        <p>Alimentos saludables hechos con ingredientes puros de la tierra. Naturalmente afortunado, naturalmente bueno.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <a href="#">Granola</a>
+        <a href="#">Mantequillas</a>
+        <a href="#">Frutas Secas</a>
+        <a href="#">Superfoods</a>
+        <a href="#">Mieles</a>
+        <a href="#">Smoothies</a>
+      </div>
+      <div class="footer-col">
+        <h4>Compañía</h4>
+        <a href="#">Nuestra Historia</a>
+        <a href="#">Productores</a>
+        <a href="#">Sustentabilidad</a>
+        <a href="#">Blog</a>
+        <a href="#">Prensa</a>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <a href="#">Contacto</a>
+        <a href="#">Envíos</a>
+        <a href="#">Devoluciones</a>
+        <a href="#">Preguntas Frecuentes</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 One Lucky Rabbit. Todos los derechos reservados.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48V13a8.28 8.28 0 005.58 2.15V11.7a4.85 4.85 0 01-3.58-1.43V6.69h3.58z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart toast -->
+<div class="cart-toast" id="cartToast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="var(--cream)" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="cartToastText">Producto agregado</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// PARALLAX ENGINE
+// ═══════════════════════════════════════
+const state = {
+  scrollY: 0,
+  ticking: false,
+  vh: window.innerHeight,
+  vw: window.innerWidth
+};
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+// ─── Scroll reveal ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ─── Navbar ───
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menuToggle.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+// ─── Scroll progress ───
+const scrollProgress = document.getElementById('scrollProgress');
+
+// ─── Hero parallax floats ───
+const heroFloats = document.querySelectorAll('.hero-float');
+const heroHills = document.querySelector('.hero-hills');
+const heroText = document.querySelector('.hero-text');
+const heroVisual = document.querySelector('.hero-visual');
+
+// ─── Logo parallax section ───
+const logoSection = document.getElementById('logoParallax');
+const logoLine1 = document.getElementById('logoLine1');
+const logoLine2 = document.getElementById('logoLine2');
+const logoLine3 = document.getElementById('logoLine3');
+const miniRabbit = document.getElementById('miniRabbit');
+const dots = [
+  document.getElementById('dot1'),
+  document.getElementById('dot2'),
+  document.getElementById('dot3'),
+  document.getElementById('dot4'),
+  document.getElementById('dot5')
+];
+const dotSpeeds = [0.3, -0.2, 0.15, -0.25, 0.35];
+
+// ─── Horizontal scroll products ───
+const horizontalSection = document.getElementById('productos');
+const horizontalTrack = document.getElementById('horizontalTrack');
+
+function setupHorizontalScroll() {
+  const trackWidth = horizontalTrack.scrollWidth;
+  const viewportWidth = window.innerWidth;
+  const scrollDistance = trackWidth - viewportWidth + 100; // extra padding
+  const sectionHeight = scrollDistance + state.vh;
+  horizontalSection.style.height = sectionHeight + 'px';
+  return { trackWidth, viewportWidth, scrollDistance, sectionHeight };
+}
+let hzConfig = setupHorizontalScroll();
+
+// ─── Split parallax ───
+const splitSection = document.getElementById('splitParallax');
+const splitBg = document.getElementById('splitBg');
+const splitEls = [
+  document.getElementById('splitEl1'),
+  document.getElementById('splitEl2'),
+  document.getElementById('splitEl3')
+];
+const splitElSpeeds = [0.06, -0.04, 0.08];
+
+// ─── Benefit & testimonial stagger parallax ───
+const staggerCards = document.querySelectorAll('[data-parallax-stagger]');
+
+// ─── About split parallax ───
+const aboutImage = document.querySelector('[data-parallax-y="0.06"]');
+const aboutContent = document.querySelector('[data-parallax-y="-0.04"]');
+
+// ═══════════════════════════════════════
+// MAIN ANIMATION LOOP
+// ═══════════════════════════════════════
+function onScroll() {
+  state.scrollY = window.scrollY;
+  if (!state.ticking) {
+    requestAnimationFrame(updateParallax);
+    state.ticking = true;
+  }
+}
+
+function updateParallax() {
+  const sy = state.scrollY;
+  const vh = state.vh;
+  const docH = document.documentElement.scrollHeight - vh;
+
+  // Scroll progress bar
+  scrollProgress.style.width = ((sy / docH) * 100) + '%';
+
+  // Navbar
+  navbar.classList.toggle('scrolled', sy > 60);
+
+  // ─── HERO parallax ───
+  if (sy < vh * 1.5) {
+    const ratio = sy / vh;
+
+    heroFloats.forEach(el => {
+      const speed = parseFloat(el.dataset.parallaxSpeed) || 0.1;
+      const rot = parseFloat(el.dataset.parallaxRotate) || 0;
+      const ty = sy * speed * -1;
+      const r = rot * ratio;
+      el.style.transform = `translateY(${ty}px) rotate(${r}deg)`;
+    });
+
+    if (heroHills) {
+      heroHills.style.transform = `translateY(${sy * 0.03}px)`;
+    }
+
+    // Differential speed: text goes up slowly, rabbit goes up faster
+    const heroTextSpeed = parseFloat(heroText?.dataset.parallaxSpeed || 0.02);
+    const heroVisualSpeed = parseFloat(heroVisual?.dataset.parallaxSpeed || -0.04);
+    if (heroText) heroText.style.transform = `translateY(${sy * heroTextSpeed * -1}px)`;
+    if (heroVisual) heroVisual.style.transform = `translateY(${sy * heroVisualSpeed * -1}px)`;
+  }
+
+  // ─── LOGO PARALLAX section ───
+  const logoRect = logoSection.getBoundingClientRect();
+  const logoStart = logoSection.offsetTop;
+  const logoHeight = logoSection.offsetHeight;
+  if (sy >= logoStart - vh && sy <= logoStart + logoHeight) {
+    const progress = (sy - logoStart + vh) / (logoHeight + vh); // 0→1
+    const p = Math.max(0, Math.min(1, progress));
+
+    // Text moves horizontally at different speeds and directions
+    const offset1 = (p - 0.5) * state.vw * 1.5;
+    const offset2 = (p - 0.5) * state.vw * -1.2;
+    const offset3 = (p - 0.5) * state.vw * 0.9;
+    logoLine1.style.transform = `translateX(${offset1}px)`;
+    logoLine2.style.transform = `translateX(${offset2}px)`;
+    logoLine3.style.transform = `translateX(${offset3}px)`;
+
+    // Rabbit rotation + scale
+    const rabbitScale = 0.6 + p * 0.6;
+    const rabbitRotate = (p - 0.5) * 15;
+    miniRabbit.style.transform = `scale(${rabbitScale}) rotate(${rabbitRotate}deg)`;
+
+    // Opacity fade in center content
+    const centerContent = document.querySelector('.logo-center-content');
+    const fadeIn = Math.max(0, Math.min(1, (p - 0.2) * 3));
+    const fadeOut = Math.max(0, Math.min(1, (0.85 - p) * 4));
+    centerContent.style.opacity = Math.min(fadeIn, fadeOut);
+
+    // Dots move in different ways
+    dots.forEach((dot, i) => {
+      if (dot) {
+        const ds = dotSpeeds[i];
+        dot.style.transform = `translate(${(p - 0.5) * ds * state.vw}px, ${(p - 0.5) * ds * 200}px)`;
+      }
+    });
+  }
+
+  // ─── HORIZONTAL SCROLL products ───
+  const hzTop = horizontalSection.offsetTop;
+  const hzSy = sy - hzTop;
+  if (hzSy >= 0 && hzSy <= hzConfig.scrollDistance) {
+    horizontalTrack.style.transform = `translateX(${-hzSy}px)`;
+  } else if (hzSy < 0) {
+    horizontalTrack.style.transform = `translateX(0)`;
+  } else {
+    horizontalTrack.style.transform = `translateX(${-hzConfig.scrollDistance}px)`;
+  }
+
+  // ─── ABOUT split parallax ───
+  if (aboutImage) {
+    const aboutRect = aboutImage.getBoundingClientRect();
+    const aboutCenter = aboutRect.top + aboutRect.height / 2;
+    const offset = (aboutCenter - vh / 2) * 0.06;
+    aboutImage.style.transform = `translateY(${-offset}px)`;
+  }
+  if (aboutContent) {
+    const aboutCRect = aboutContent.getBoundingClientRect();
+    const aboutCCenter = aboutCRect.top + aboutCRect.height / 2;
+    const offset = (aboutCCenter - vh / 2) * -0.04;
+    aboutContent.style.transform = `translateY(${-offset}px)`;
+  }
+
+  // ─── SPLIT parallax background ───
+  if (splitSection) {
+    const splitRect = splitSection.getBoundingClientRect();
+    const splitCenter = splitRect.top + splitRect.height / 2;
+    const splitOffset = (splitCenter - vh / 2) * 0.08;
+    splitBg.style.transform = `translateY(${-splitOffset}px)`;
+
+    splitEls.forEach((el, i) => {
+      if (el) {
+        const speed = splitElSpeeds[i];
+        el.style.transform = `translateY(${-splitOffset * speed * 15}px) rotate(${splitOffset * speed * 2}deg)`;
+      }
+    });
+  }
+
+  // ─── STAGGERED CARDS parallax ───
+  staggerCards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const center = rect.top + rect.height / 2;
+    const staggerIdx = parseInt(card.dataset.parallaxStagger);
+    const baseOffset = (center - vh / 2) * 0.03;
+    const staggerOffset = staggerIdx * 15;
+    card.style.transform = `translateY(${-baseOffset + staggerOffset * (center / vh - 0.5)}px)`;
+  });
+
+  state.ticking = false;
+}
+
+// ─── Events ───
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => {
+  state.vh = window.innerHeight;
+  state.vw = window.innerWidth;
+  hzConfig = setupHorizontalScroll();
+});
+
+// Initial call
+onScroll();
+
+// ─── Cart toast ───
+const toast = document.getElementById('cartToast');
+const toastText = document.getElementById('cartToastText');
+let toastTimeout;
+document.querySelectorAll('.product-add').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const name = btn.dataset.product;
+    toastText.textContent = `${name} agregado al carrito`;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+    btn.style.transform = 'scale(0.85)';
+    setTimeout(() => btn.style.transform = '', 150);
+  });
+});
+
+// ─── Newsletter ───
+function handleNewsletter(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  const btn = e.target.querySelector('button');
+  btn.textContent = '\u00A1Bienvenido! \uD83D\uDC30';
+  btn.style.background = 'var(--sage)';
+  input.value = '';
+  setTimeout(() => { btn.textContent = 'Suscribirme'; }, 3000);
+}
+</script>
+
+</body>
+</html>
